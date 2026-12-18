@@ -7,7 +7,7 @@ Herramienta CASE escrita en Racket que genera aplicaciones web prototipo a parti
 | Trabajo de grado | ANAUJ, herramienta CASE generadora de código fuente de aplicaciones web prototipo |
 | Autor | Héctor Mauricio Cabrera Murillo Mejía |
 | Director | Carlos Andrés Delgado Saavedra |
-| Codirector | V. Bucheli Guerrero |
+| Codirector | Víctor Andrés Bucheli Guerrero |
 | Universidad y programa | Universidad del Valle, sede Tuluá. Ingeniería de Sistemas |
 | Año | 2016 |
 | Repositorios del trabajo | [C01-anauj](https://github.com/cardel-trabajos-de-grado/C01-anauj): código de la herramienta |
@@ -15,13 +15,15 @@ Herramienta CASE escrita en Racket que genera aplicaciones web prototipo a parti
 
 ## De qué trata
 
+Escribir el código de una aplicación toma tiempo y deja espacio para errores. El trabajo busca reducir ese esfuerzo con una herramienta CASE que genera el código de una aplicación web prototipo a partir de un esquema relacional, y con ella examina si la programación funcional en Racket sirve para construir generadores de este tipo.
+
 anauj toma un esquema de base de datos y genera la interfaz gráfica y las funciones CRUD de una aplicación web. El usuario configura la generación desde el navegador: escoge el esquema, las tablas, los campos y las consultas. El resultado es código Racket que se ejecuta aparte, en su propio servidor.
 
 ## Cómo funciona
 
 1. `recoleccion-datos/codegen.rkt` levanta un servidor web en el puerto 8000 con páginas de ingreso, registro, configuración y vista.
 2. En la página de configuración se definen los campos visibles de cada tabla y las instrucciones `SELECT`, `INSERT`, `UPDATE` y `DELETE` que tendrá el prototipo. Cada instrucción admite condiciones compuestas con `and` y `or`.
-3. Los módulos de `generacion-datos/` leen esa configuración y escriben la aplicación en `generacion-datos/apps/<esquema>/`.
+3. Los módulos de `generacion-datos/`, apoyados en macros de Racket, leen esa configuración y escriben la aplicación en `generacion-datos/apps/<esquema>/`.
 4. La herramienta inicia o detiene la aplicación generada con un comando del sistema.
 
 El repositorio incluye una aplicación ya generada, `apps/empven`, que gestiona ventas de empleados y escucha en el puerto 8900. También trae tres esquemas de ejemplo:
@@ -76,11 +78,28 @@ Si aparece el mensaje "Aplicación en uso", se libera la herramienta con esta co
 update estado set estado='false' where id='anauj';
 ```
 
+## Resultados
+
+El documento del trabajo (capítulo 6) reporta pruebas de aceptación, una comparación con Code on Time y ASPRunner.NET, y una encuesta de usabilidad. La encuesta se hizo entre diciembre de 2015 y febrero de 2016 con 21 docentes, egresados y estudiantes de sistemas, que siguieron unos videos y generaron un prototipo.
+
+| Aspecto | Resultado |
+|---|---|
+| El proceso es útil para generar un prototipo | 21 de 21 |
+| El proceso es rápido o muy rápido | 14 de 21 |
+| Facilidad de manejo | 3,09 de 5 |
+| Edición de los campos | 3,61 de 5 |
+| Edición de las funciones CRUD | 3,85 de 5 |
+| Diseño de la interfaz | 2,90 de 5 |
+| Satisfacción general | 75,23 % |
+
+En la comparación, las tres herramientas coinciden en la configuración guiada y en el código dividido en módulos. A anauj le faltan la generación automática de las operaciones básicas, la consulta a la base de datos como fuente de los campos y el código indentado. El autor advierte que esa valoración depende de su percepción y no es concluyente.
+
 ## Limitaciones
 
+- El documento presenta la herramienta como un prototipo: la separación de datos por usuario quedó limitada y el código generado sale sin indentar.
 - Las rutas de `conf.rkt` son absolutas y hay que cambiarlas en cada equipo.
 - Los campos de fecha se reconocen por una lista fija de nombres: `fecnac`, `fecventa` y `fecped`.
-- La herramienta inicia y detiene las aplicaciones con `pgrep` y `kill`, así que espera un sistema tipo Unix.
+- La herramienta inicia y detiene las aplicaciones con `pgrep` y `kill`, propios de sistemas tipo Unix. El documento, en cambio, menciona también Windows.
 - No hay pruebas automáticas.
 
 ## Licencia
