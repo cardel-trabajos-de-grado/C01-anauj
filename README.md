@@ -12,6 +12,7 @@ Herramienta CASE escrita en Racket que genera aplicaciones web prototipo a parti
 | Año | 2016 |
 | Repositorios del trabajo | [C01-anauj](https://github.com/cardel-trabajos-de-grado/C01-anauj): código de la herramienta |
 | Repositorio original | [hmcab/anauj](https://github.com/hmcab/anauj) |
+| Versión en línea | https://cardel-trabajos-de-grado.github.io/C01-anauj-web/ |
 
 ## De qué trata
 
